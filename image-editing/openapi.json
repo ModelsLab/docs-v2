@@ -733,13 +733,14 @@
               "RealESRGAN_x4plus_anime_6B",
               "RealESRGAN_x2plus",
               "realesr-general-x4v3",
-              "ultra_resolution"
+              "ultra_resolution",
+              "kandinsky-imagesr"
             ]
           },
           "scale": {
             "type": "integer",
             "default": 3,
-            "description": "A number for scaling the image"
+            "description": "A number for scaling the image. For kandinsky-imagesr it must be a whole number from 1 to 8 and defaults to 2."
           },
           "face_enhance": {
             "type": "boolean",
@@ -754,6 +755,11 @@
           "track_id": {
             "type": "integer",
             "description": "ID for webhook identification"
+          },
+          "prompt": {
+            "type": "string",
+            "default": "masterpiece, best quality, highres",
+            "description": "Guidance prompt for the upscale. Only used by kandinsky-imagesr."
           }
         }
       },
