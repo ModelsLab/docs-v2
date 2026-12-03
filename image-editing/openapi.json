@@ -760,28 +760,6 @@
             "type": "string",
             "default": "masterpiece, best quality, highres",
             "description": "Guidance prompt for the upscale. Only used by kandinsky-imagesr."
-          },
-          "controlnet_scale": {
-            "type": "number",
-            "default": 0.8,
-            "description": "ControlNet conditioning strength. Only used by kandinsky-imagesr."
-          },
-          "controlnet_scale_decay": {
-            "type": "number",
-            "default": 1.0,
-            "description": "Decay applied to controlnet_scale. Only used by kandinsky-imagesr."
-          },
-          "condition_scale": {
-            "type": "number",
-            "default": 6.0,
-            "description": "Conditioning scale. Only used by kandinsky-imagesr."
-          },
-          "denoise_strength": {
-            "type": "number",
-            "default": 0.35,
-            "minimum": 0,
-            "maximum": 1,
-            "description": "Denoising strength, from 0 to 1; higher values let the model add more new detail. Only used by kandinsky-imagesr."
           }
         }
       },

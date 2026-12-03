@@ -40,15 +40,11 @@ Send a `POST` request to below endpoint to return the corresponding super resolu
 
 ### Kandinsky ImageSR
 
-Send `"model_id": "kandinsky-imagesr"` to upscale with Kandinsky ImageSR. It takes one image, and `scale` must be a whole number from 1 to 8 (default `2`). `face_enhance` is not used by this model. These optional parameters are only read by this model:
+Send `"model_id": "kandinsky-imagesr"` to upscale with Kandinsky ImageSR. It takes one image, and `scale` must be a whole number from 1 to 8 (default `2`). `face_enhance` is not used by this model. Optional parameters for this model:
 
 | Parameter                | Default                              | Description                                                       |
 | ------------------------ | ------------------------------------ | ----------------------------------------------------------------- |
 | prompt                   | `masterpiece, best quality, highres` | Guidance prompt for the upscale                                   |
-| controlnet\_scale        | `0.8`                                | ControlNet conditioning strength                                  |
-| controlnet\_scale\_decay | `1.0`                                | Decay applied to `controlnet_scale`                               |
-| condition\_scale         | `6.0`                                | Conditioning scale                                                |
-| denoise\_strength        | `0.35`                               | From 0 to 1; higher values let the model add more new detail      |
 | output\_type             | `png`                                | `png`, `jpg` or `jpeg`                                            |
 
 ```json json
@@ -57,7 +53,6 @@ Send `"model_id": "kandinsky-imagesr"` to upscale with Kandinsky ImageSR. It tak
     "model_id": "kandinsky-imagesr",
     "init_image": "https://i.pinimg.com/564x/fc/8e/6a/fc8e6a075f341284b0f44bf1592f9f3c.jpg",
     "scale": 2,
-    "denoise_strength": 0.35,
     "webhook": null,
     "track_id": null
 }
