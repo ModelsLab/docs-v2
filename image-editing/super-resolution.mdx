@@ -37,12 +37,3 @@ Send a `POST` request to below endpoint to return the corresponding super resolu
     "track_id": null
 }
 ```
-
-### Kandinsky ImageSR
-
-Send `"model_id": "kandinsky-imagesr"` to upscale with Kandinsky ImageSR. It takes one image, and `scale` must be a whole number from 1 to 8 (default `2`). `face_enhance` is not used by this model. Optional parameters for this model:
-
-| Parameter                | Default                              | Description                                                       |
-| ------------------------ | ------------------------------------ | ----------------------------------------------------------------- |
-| prompt                   | `masterpiece, best quality, highres` | Guidance prompt for the upscale                                   |
-| output\_type             | `png`                                | `png`, `jpg` or `jpeg`                                            |
