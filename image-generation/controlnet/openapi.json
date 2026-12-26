@@ -312,6 +312,20 @@
             "maximum": 5.0,
             "description": "Scale for ControlNet guidance. Accepts floating values from 0.1 to 5"
           },
+          "control_guidance_start": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "default": 0.0,
+            "description": "Fraction of total denoising steps at which ControlNet guidance begins (0.0 to 1.0, must be less than control_guidance_end)"
+          },
+          "control_guidance_end": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "default": 1.0,
+            "description": "Fraction of total denoising steps at which ControlNet guidance stops (0.0 to 1.0, must be greater than control_guidance_start). Defaults to 1.0 (0.8 on fluxdev when both guidance bounds are omitted; not applicable to ghibli). Lower values such as 0.4–0.6 preserve layout in early steps while letting the model render texture and style unconditioned in later steps."
+          },
           "strength": {
             "type": "number",
             "minimum": 0,
@@ -451,6 +465,14 @@
               "controlnet_conditioning_scale": {
                 "type": "string",
                 "description": "ControlNet conditioning scale used"
+              },
+              "control_guidance_start": {
+                "type": "number",
+                "description": "Fraction of total steps at which ControlNet guidance started (0.0–1.0)"
+              },
+              "control_guidance_end": {
+                "type": "number",
+                "description": "Fraction of total steps at which ControlNet guidance stopped (0.0–1.0)"
               },
               "seed": {
                 "type": "integer",
