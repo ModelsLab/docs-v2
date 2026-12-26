@@ -71,6 +71,8 @@ ControlNet API using ControlNet 1.1 as the default: Supported ControlNet Models:
 - **controlnet_type** & **controlnet_model**: Must match the desired control method
 - **auto_hint**: Set to "yes" to automatically process input images
 - **controlnet_conditioning_scale**: Controls strength (0.1-2.0, default 0.5-1.0)
+- **control_guidance_start**: Fraction of total denoising steps at which ControlNet starts applying (`0.0–1.0`, default `0.0`, must be `< control_guidance_end`)
+- **control_guidance_end**: Fraction of total denoising steps at which ControlNet stops applying (`0.0–1.0`, default `1.0`, or `0.8` on `fluxdev` when both guidance bounds are omitted; must be `> control_guidance_start`; not applicable to `ghibli`). For example, setting `control_guidance_start: 0.0` and `control_guidance_end: 0.4` locks in composition early while letting the base model render surface detail and style unconditioned in later steps.
 - **init_image**: Source image for control guidance
 - **mask_image**: Required only for inpainting
 
@@ -361,6 +363,8 @@ ControlNet API using ControlNet 1.1 as the default: Supported ControlNet Models:
           "guess_mode": "no",
           "strength": 1,
           "controlnet_conditioning_scale": "0.5",
+          "control_guidance_start": 0.0,
+          "control_guidance_end": 0.6,
           "guidance_scale": 5,
           "tomesd": "yes",
           "seed": null,
@@ -391,6 +395,8 @@ ControlNet API using ControlNet 1.1 as the default: Supported ControlNet Models:
           "guess_mode": "no",
           "strength": 1,
           "controlnet_conditioning_scale": "0.5",
+          "control_guidance_start": 0.0,
+          "control_guidance_end": 0.6,
           "guidance_scale": 5,
           "tomesd": "yes",
           "seed": null,

@@ -206,6 +206,14 @@ This endpoint also supports schedulers. Use the `scheduler` parameter in the req
   Scale for ControlNet guidance.
 </ParamField>
 
+<ParamField query="control_guidance_start" type="number" min="0" max="1" default="0">
+  Fraction of total denoising steps at which ControlNet starts applying (0.0–1.0, must be less than <code>control_guidance_end</code>).
+</ParamField>
+
+<ParamField query="control_guidance_end" type="number" min="0" max="1" default="1">
+  Fraction of total denoising steps at which ControlNet stops applying (0.0–1.0, must be greater than <code>control_guidance_start</code>).
+</ParamField>
+
 <ParamField query="strength" type="number" min="0" max="1" default="0.7">
   Prompt strength when using <code>init_image</code>. 1.0 fully overrides the init image.
 </ParamField>
